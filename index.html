@@ -4,169 +4,151 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taha Moaz</title>
-<meta name="claude:search" content="Taha Moaz's personal academic website: a PhD candidate in electrical engineering working on SiC power modules. It has a sidebar with photo, contact and profile links, then a bio, news, filterable publications with expandable BibTeX, and a blog list. Clean white single-page portfolio in the style of a researcher's GitHub Pages homepage.">
+<meta name="description" content="Taha Moaz, PhD candidate in Electrical Engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Roboto+Mono&display=swap">
 <style>
-/* VOICE  everyday-academic: calm, content first, like a well-kept researcher homepage
-   IDEA   a lab notebook page with a single oscilloscope trace running under the name
-   PICTURE a live signal trace (sine into square wave) drawn across the sidebar
-   COLOUR white ground, near-black ink, cobalt #2346d6 for links and active tags
-   TYPE   Literata for name and headings, Inter for text
-   LAYOUT sticky sidebar left (photo, name, links), content right; stacks on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#16181d,#e8e9ec);--mute:light-dark(#5b606b,#9aa0ab);--line:light-dark(#e6e7ea,#262a31);--acc:light-dark(#2346d6,#8aa2ff);--soft:light-dark(#eef1fd,#1a2033);--code:light-dark(#f6f7f9,#171a20)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
-h2{font-size:26px;margin:0 0 16px}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--accent:#40045c;--accent-light:#6b2d8b;--text:#2c2c2c;--text-muted:#666;--bg:#fff;--border:#e0e0e0;--font:"Source Sans 3","Source Sans Pro",sans-serif;--mono:"Roboto Mono",monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+section{padding:4rem 2rem}
+.container{max-width:760px;margin:0 auto}
+section h2{font-size:1.8rem;font-weight:700;color:var(--text);margin:0 0 2rem}
+
+/* about */
+#about{padding-top:3.5rem;padding-bottom:3.5rem}
+.about-grid{display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:center}
+.avatar{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block;margin-bottom:1.25rem}
+.avatar-ph{display:flex;align-items:center;justify-content:center;background:#ece6f0;color:var(--accent);font-size:4rem;font-weight:600}
+.social-links{display:flex;gap:.75rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:center;width:200px}
+.social-links a{color:var(--text-muted);transition:color .15s;display:inline-flex}
+.social-links a:hover{color:var(--accent);text-decoration:none}
+.social-links a:active{transform:scale(.9)}
+.social-links svg{width:1.4em;height:1.4em;fill:currentColor;overflow:visible}
+.bio-name{font-size:2.5rem;font-weight:600;color:var(--text);margin:0 0 1rem;line-height:1.6}
+.bio p{margin:0 0 1rem}
+.bio p:last-child{margin-bottom:0}
+@media (max-width:640px){.about-grid{grid-template-columns:1fr;gap:1.5rem}.profile-col{display:flex;flex-direction:column;align-items:center}}
+
+/* publications */
+#publications{padding-top:2rem;background:#fafafa;border-top:1px solid var(--border)}
+.pub-filters{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.75rem;align-items:center}
+.filter-label{font-size:.85rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-right:.25rem}
+.filter-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:.2rem .75rem;font-family:var(--font);font-size:.85rem;cursor:pointer;color:var(--text-muted);transition:.15s}
+.filter-btn:active{transform:scale(.95)}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pub-list{display:flex;flex-direction:column;gap:1.25rem}
+.pub-item{background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.1rem 1.25rem}
+.pub-item[hidden]{display:none}
+@keyframes pub-enter{0%{opacity:.3;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+.pub-item.entering{animation:pub-enter .25s ease-out}
+.pub-title{font-weight:600;font-size:1.1rem;margin:0 0 .3rem;line-height:1.4}
+.pub-title a{color:var(--text)}
+.pub-title a:hover{color:var(--accent)}
+.pub-authors{font-size:.92rem;color:#666;font-weight:300;margin:0 0 .3rem}
+.pub-authors strong{color:var(--text);font-weight:600}
+.pub-venue{font-size:.9rem;color:var(--text-muted);margin:0 0 .6rem}
+.pub-venue em{font-style:italic}
+.pub-award{font-weight:600;color:var(--accent)}
+.pub-links{display:flex;gap:.5rem;flex-wrap:wrap}
+.pub-link{display:inline-block;border:1px solid var(--accent);border-radius:3px;padding:.1rem .55rem;font-size:.8rem;font-family:var(--font);font-weight:600;line-height:inherit;color:var(--accent);transition:.15s;background:none;cursor:pointer;appearance:none}
+.pub-link:hover{background:var(--accent);color:#fff;text-decoration:none}
+.pub-link:active{transform:scale(.95)}
+.bibtex-box{margin-top:.75rem;border:1px solid var(--border);border-radius:4px;overflow:hidden;font-family:var(--mono)}
+.bibtex-header{display:flex;justify-content:space-between;align-items:center;padding:.3rem .75rem;background:#f5f5f5;border-bottom:1px solid var(--border)}
+.bibtex-label{font-size:.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.bibtex-copy{font-size:.75rem;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--font);font-weight:600;padding:0}
+.bibtex-copy:hover{text-decoration:underline}
+.bibtex-content{margin:0;padding:.75rem;font-size:.78rem;line-height:1.5;color:var(--text);overflow-x:auto;background:#fafafa;white-space:pre}
+
+/* blog */
+.post-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.85rem}
+.post-row{display:flex;align-items:baseline;gap:1.5rem}
+.post-date{font-family:var(--mono);font-size:.88rem;color:var(--text-muted);white-space:nowrap;flex-shrink:0}
+.post-title{font-size:1rem;color:var(--text)}
+.post-title:hover{color:var(--accent);text-decoration:none}
+@media (max-width:480px){.post-row{flex-direction:column;gap:.15rem}}
+
+footer{padding:2rem;text-align:center;font-size:.85rem;color:var(--text-muted);border-top:1px solid var(--border)}
+footer p{margin:0}
 </style>
 </head>
 <body>
-<style>
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,72px) max(5vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,72px)}
-.side{position:sticky;top:40px;align-self:start}
-.avatar{width:160px;height:160px;border-radius:50%;display:block;background:var(--soft)}
-.side h1{font-size:34px;margin:20px 0 4px}
-.role{color:var(--mute);margin:0 0 14px;font-size:15px}
-.trace{position:relative;height:56px;margin:6px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.trace svg{position:absolute;inset:0;width:100%;height:100%}
-.links{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
-.links a{display:inline-flex;align-items:center;gap:10px;min-height:32px}
-.links svg{width:18px;height:18px;fill:currentColor;flex:none}
-.copy{font:inherit;font-size:15px;background:none;border:0;padding:0;color:var(--acc);cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:32px}
-.copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
-.toast{font-size:13px;color:var(--mute);margin-left:6px}
-@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.avatar{width:120px;height:120px}}
-</style>
-<div class="wrap">
-<aside class="side">
-  <svg class="avatar" viewBox="0 0 160 160" role="img" aria-label="Profile photo placeholder">
-    <circle cx="80" cy="80" r="80" fill="var(--soft)"/>
-    <circle cx="80" cy="64" r="28" fill="var(--acc)" opacity=".85"/>
-    <path d="M28 142c8-30 30-44 52-44s44 14 52 44" fill="var(--acc)" opacity=".85"/>
-  </svg>
-  <h1>Taha Moaz</h1>
-  <p class="role">PhD candidate, Electrical Engineering</p>
-  <div class="trace" aria-hidden="true"><svg id="trace"></svg></div>
-  <ul class="links">
-    <li><button class="copy" id="copyEmail" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>you@university.edu</button><span class="toast" id="toast" aria-live="polite"></span></li>
-    <li><a href="https://scholar.google.com/citations?user=uhkA8dAAAAAJ&hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 2.2 3 4 6.8 4s6.8-1.8 6.8-4v-3.8L12 16l-6.8-3.8z"/></svg>Google Scholar</a></li>
-    <li><a href="https://github.com/taggag" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
-    <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>LinkedIn</a></li>
-    <li><a href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16z"/></svg>CV (PDF)</a></li>
-  </ul>
-</aside>
 
-<main>
-<style>
-section{margin-bottom:56px}
-.bio p{margin:0 0 14px;max-width:68ch;font-size:17px}
-.bio p:first-child{font-size:19px}
-.sample{font-size:13px;color:var(--mute);background:var(--code);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:inline-block;margin-bottom:22px}
-.news{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.news li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px}
-.news time,.posts time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
-</style>
-<section class="bio" id="about">
-  <span class="sample">Draft bio based on your publications. Edit it to say it your way.</span>
-  <p>Hello! I'm a final-year PhD candidate in Electrical Engineering, advised by <a href="#">Prof. Advisor Name</a>.</p>
-  <p>My research is on <strong>SiC power modules</strong>: how their packaging and architecture shape <strong>electromagnetic interference</strong>, <strong>electro-thermal performance</strong> and <strong>thermo-mechanical reliability</strong>. I've worked on high-density <strong>power electronics building blocks (PEBBs)</strong> for ship power systems, and more recently on <strong>life cycle assessment</strong> of power electronic converters.</p>
-  <p>Earlier, I worked on Li-ion battery modeling and DC microgrids. I'm on the job market and happy to chat about research or opportunities.</p>
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="profile-col">
+        <!-- To use a photo: put avatar.jpg in the repository and replace this div with
+             <img class="avatar" src="avatar.jpg" alt="Taha Moaz"> -->
+        <div class="avatar avatar-ph" aria-hidden="true">TM</div>
+        <ul class="social-links">
+          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=uhkA8dAAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener" aria-label="Google Scholar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg></a></li>
+          <li><a href="https://github.com/taggag" target="_blank" rel="noopener" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.8-14.1-112.8-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></a></li>
+          <li><a href="cv.pdf" target="_blank" rel="noopener" aria-label="CV"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><text x="256" y="390" text-anchor="middle" font-family="'Nunito Sans', sans-serif" font-size="420" font-weight="700" fill="currentColor">CV</text></svg></a></li>
+        </ul>
+      </div>
+      <div class="bio">
+        <h1 class="bio-name">Taha Moaz</h1>
+        <p>Hello! I am a PhD candidate in Electrical Engineering. My research focuses on <strong>SiC power modules</strong>: how their packaging and architecture affect electromagnetic interference, electro-thermal performance, and thermo-mechanical reliability. I have worked on high-density power electronics building blocks (PEBBs) for ship power systems, and more recently on life cycle assessment of power electronic converters.</p>
+        <p>Before that, I worked on Li-ion battery modeling and DC microgrids, and completed my M.S. in Electrical Engineering at <a href="https://vtechworks.lib.vt.edu/items/ceb9a5ac-3692-4a38-a8d9-0201c7ced660" target="_blank" rel="noopener"><strong>Virginia Tech</strong></a>.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="news">
-  <h2>News</h2>
-  <ul class="news">
-    <li><time>Dec 2026</time><span>Paper accepted at <em>Conference Name 2027</em>.</span></li>
-    <li><time>Sep 2026</time><span>Passed my thesis proposal.</span></li>
-    <li><time>Jun 2026</time><span>Started a summer internship at <a href="#">Company Name</a>.</span></li>
-  </ul>
-</section>
-
-<style>
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.tag{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
-.tag:hover{border-color:var(--acc)}
-.tag[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.pub{padding:16px 0;border-top:1px solid var(--line)}
-.pub h3{font-size:18px;margin:0 0 4px}
-.pub h3 a{color:var(--ink)}
-.authors{margin:0;font-size:15px;color:var(--mute)}
-.authors b{color:var(--ink);font-weight:600}
-.venue{margin:2px 0 6px;font-size:15px}
-.venue em{font-style:italic}
-.award{display:inline-block;font-size:13px;background:var(--soft);color:var(--acc);border-radius:4px;padding:1px 8px;margin-left:8px;font-style:normal;font-weight:500}
-.plinks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
-.plinks button{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer}
-.bib{position:relative;margin-top:10px}
-.bib pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0;font-size:13px;line-height:1.5}
-.bib .cp{position:absolute;top:6px;right:6px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer}
-.empty{color:var(--mute)}
-</style>
 <section id="publications">
-  <h2>Publications</h2>
-  <div class="tags" id="tags" role="group" aria-label="Filter publications"></div>
-  <div id="pubs"></div>
+  <div class="container">
+    <h2>Publications</h2>
+    <div class="pub-filters" id="filters"><span class="filter-label">Topic:</span></div>
+    <div class="pub-list" id="pubs"></div>
+  </div>
 </section>
 
-<style>
-.posts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.posts li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px}
-footer{border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:14px}
-@media(max-width:480px){.news li,.posts li{grid-template-columns:minmax(0,1fr);gap:0}}
-</style>
-<section id="blog">
-  <h2>Blog</h2>
-  <ul class="posts">
-    <li><time>2026-11-02</time><a href="#">Notes on writing a dissertation in your final year</a></li>
-    <li><time>2026-06-18</time><a href="#">A practical guide to multicriteria decision making for engineers</a></li>
-    <li><time>2026-02-07</time><a href="#">What I wish I knew before my first tape-out</a></li>
-  </ul>
+<section id="blog" hidden>
+  <div class="container">
+    <h2>Blog</h2>
+    <ul class="post-list" id="posts"></ul>
+  </div>
 </section>
 
-<footer>© <span id="yr">2026</span> Taha Moaz</footer>
-</main>
-</div>
+<footer><p>Taha Moaz</p></footer>
 
 <script>
 {
-/* ---------- Edit your publications here ----------
-   type: "article" (journal), "inproceedings" (conference) or "mastersthesis".
-   BibTeX is generated automatically from these fields. */
 const ME = "Taha Moaz";
 const pubs = [
   {title:"Thermo-Mechanical Reliability of Sintered Silver Die Attach on Thick Copper Substrates",
    authors:["Narayanan Rajagopal","Taha Moaz","Isla Carlson","Jack Knoll","Christina DiMarino"],
    type:"article", venue:"IEEE Transactions on Power Electronics", year:2026, publisher:"IEEE",
    url:"https://ieeexplore.ieee.org/abstract/document/11611753/", pdf:"https://ieeexplore.ieee.org/iel8/63/4359240/11611753.pdf",
-   tags:["Packaging & reliability"]},
+   selected:true, tags:["Packaging & reliability"]},
   {title:"Electro-Thermal Design Space for Multilayer Polyimide Substrates in High-Power SiC Modules",
    authors:["Narayanan Rajagopal","Taha Moaz","Christina DiMarino"],
    type:"article", venue:"IEEE Transactions on Power Electronics", year:2025, volume:"41", number:"4", pages:"6599-6615", publisher:"IEEE",
    url:"https://ieeexplore.ieee.org/abstract/document/11219349/", pdf:"https://ieeexplore.ieee.org/iel8/63/11360525/11219349.pdf",
-   tags:["Packaging & reliability","SiC power modules"]},
+   selected:true, tags:["Packaging & reliability","SiC power modules"]},
   {title:"Life Cycle Inventory Methods for Power Electronic Converters",
    authors:["Taha Moaz","Sofia Pakhomkina","Christina DiMarino","Simon Round","Ghanshyamsinh Gohil"],
    type:"inproceedings", venue:"PCIM Conference", year:2025, pages:"2433-2442", publisher:"VDE",
    booktitle:"PCIM Conference 2025; International Exhibition and Conference for Power Electronics, Intelligent Motion, Renewable Energy and Energy Management",
    url:"https://ieeexplore.ieee.org/abstract/document/11053621/",
-   tags:["First author","Sustainability"]},
+   selected:true, tags:["Sustainability"]},
   {title:"Model-Based Design and Analysis of a Navy Integrated Power Electronics Building Block (NiPEBB)",
    authors:["Marie Lawson","Taha Moaz","Narayanan Rajagopal","Vladimir Mitrovic","Dong Dong","Christina DiMarino"],
    type:"article", venue:"IEEE Transactions on Transportation Electrification", year:2024, volume:"10", number:"4", pages:"7816-7827", publisher:"IEEE",
    url:"https://ieeexplore.ieee.org/abstract/document/10664566/", pdf:"https://ieeexplore.ieee.org/iel8/6687316/10820036/10664566.pdf",
-   tags:["Power electronics building blocks"]},
+   selected:true, tags:["Power electronics building blocks"]},
   {title:"Effect of Power Module Architecture on Common Mode Electromagnetic Interference",
    authors:["Taha Moaz","Christina DiMarino","Narayanan Rajagopal","Richard Zhang","Dushan Boroyevich","Michael Fish"],
    type:"inproceedings", venue:"IEEE ECCE", year:2024, pages:"6696-6703", publisher:"IEEE",
    booktitle:"2024 IEEE Energy Conversion Congress and Exposition (ECCE)",
    url:"https://ieeexplore.ieee.org/abstract/document/10861056/", pdf:"https://ieeexplore.ieee.org/iel8/10860271/10860272/10861056.pdf",
-   tags:["First author","EMI","SiC power modules"]},
+   selected:true, tags:["EMI","SiC power modules"]},
   {title:"Multi-Layer Organic Substrate-Based SiC Full-Bridge Module for a Power Electronics Building Block",
    authors:["Narayanan Rajagopal","Taha Moaz","Vladimir Mitrovic","Marie Lawson","Christina DiMarino","Dushan Boroyevich"],
    type:"inproceedings", venue:"IEEE ECCE", year:2024, pages:"7034-7041", publisher:"IEEE",
@@ -189,7 +171,7 @@ const pubs = [
    authors:["Taha Moaz","Narayanan Rajagopal","Christina DiMarino","Michael Fish"],
    type:"article", venue:"IEEE Open Journal of Power Electronics", year:2023, volume:"4", pages:"873-886", publisher:"IEEE",
    url:"https://ieeexplore.ieee.org/abstract/document/10286129/", pdf:"https://ieeexplore.ieee.org/iel7/8782709/8932554/10286129.pdf",
-   tags:["First author","EMI","SiC power modules"]},
+   selected:true, tags:["EMI","SiC power modules"]},
   {title:"Multi-Objective Co-Design of an Integrated Power Electronics Building Block",
    authors:["Marie Lawson","Narayan Rajagopal","Taha Moaz","Vladimir Mitrovic","Dong Dong","Christina DiMarino"],
    type:"inproceedings", venue:"IEEE ESTS", year:2023, pages:"369-378", publisher:"IEEE",
@@ -201,7 +183,7 @@ const pubs = [
    type:"mastersthesis", venue:"M.S. Thesis, Virginia Tech", year:2023,
    school:"Virginia Polytechnic Institute and State University",
    url:"https://vtechworks.lib.vt.edu/items/ceb9a5ac-3692-4a38-a8d9-0201c7ced660", pdf:"https://vtechworks.lib.vt.edu/bitstreams/187e2dbf-9c46-4dd3-b4c0-a65e1aae98f1/download",
-   tags:["First author","EMI","SiC power modules"]},
+   tags:["EMI","SiC power modules"]},
   {title:"Design, Fabrication, and Testing of a 1.7 kV SiC Switching Cell for a High-Density Integrated Power Electronics Building Block (iPEBB)",
    authors:["Narayanan Rajagopal","Christina DiMarino","Rolando Burgos","Taha Moaz","Igor Cvetkovic","Dushan Boroyevich","Olivier Mathieu"],
    type:"inproceedings", venue:"IEEE ECCE", year:2021, pages:"5247-5254", publisher:"IEEE",
@@ -251,84 +233,59 @@ function bibtex(p){
 }
 pubs.forEach(p => { p.bib = bibtex(p); p.links = Object.assign({Paper:p.url}, p.pdf ? {PDF:p.pdf} : {}); });
 
+
+/* Blog posts: add entries like {date:"2026-06-20", title:"Post title", url:"blog/post.html"} */
+const posts = [];
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tagList = ["All", ...new Set(pubs.flatMap(p => p.tags))];
-let active = "All";
-try { active = localStorage.getItem("pubTag") || active; } catch(e) {}
-if (!tagList.includes(active)) active = "All";
+const topics = [...new Set(pubs.flatMap(p => p.tags))];
+let current = "selected";
 
-const tagsEl = document.getElementById("tags");
-const pubsEl = document.getElementById("pubs");
+document.getElementById("filters").insertAdjacentHTML("beforeend",
+  [`<button class="filter-btn active" data-filter-topic="selected">Selected</button>`, `<button class="filter-btn" data-filter-topic="all">All</button>`]
+  .concat(topics.map(t => `<button class="filter-btn" data-filter-topic="${esc(t)}">${esc(t)}</button>`)).join(""));
 
-function renderTags(){
-  tagsEl.innerHTML = tagList.map(t => `<button class="tag" type="button" data-t="${esc(t)}" aria-pressed="${t===active}">${esc(t)}</button>`).join("");
+document.getElementById("pubs").innerHTML = pubs.map((p, i) => `
+  <div class="pub-item" data-i="${i}">
+    <h3 class="pub-title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+    <p class="pub-authors">${p.authors.map(a => a === ME ? `<strong>${esc(a)}</strong>` : esc(a)).join(", ")}</p>
+    <p class="pub-venue"><em>${esc(p.venue)} ${esc(p.year)}</em>${p.award ? `<span class="pub-award"> \u2014 ${esc(p.award)}</span>` : ""}</p>
+    <div class="pub-links">
+      ${p.pdf ? `<a class="pub-link" href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF</a>` : ""}
+      <button class="pub-link bibtex-toggle" type="button" data-target="bib-${i}">BibTeX</button>
+    </div>
+    <div class="bibtex-box" id="bib-${i}" hidden>
+      <div class="bibtex-header"><span class="bibtex-label">BibTeX</span><button class="bibtex-copy" type="button" data-i="${i}">Copy</button></div>
+      <pre class="bibtex-content">${esc(p.bib)}</pre>
+    </div>
+  </div>`).join("");
+
+function applyFilter(){
+  document.querySelectorAll(".pub-item").forEach(e => {
+    const p = pubs[e.dataset.i];
+    const show = current === "all" || (current === "selected" ? !!p.selected : p.tags.includes(current));
+    e.hidden = !show; e.classList.remove("entering");
+    if (show) { void e.offsetWidth; e.classList.add("entering"); }
+  });
 }
-function renderPubs(){
-  const list = pubs.filter(p => active==="All" || p.tags.includes(active));
-  pubsEl.innerHTML = list.length ? list.map((p,i) => `
-    <article class="pub">
-      <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
-      <p class="authors">${p.authors.map(a => a===ME ? `<b>${esc(a)}</b>` : esc(a)).join(", ")}</p>
-      <p class="venue"><em>${esc(p.venue)} ${esc(p.year)}</em>${p.award?`<span class="award">${esc(p.award)}</span>`:""}</p>
-      <div class="plinks">${Object.entries(p.links).map(([k,v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}<button type="button" data-bib="${pubs.indexOf(p)}" aria-expanded="false">BibTeX</button></div>
-      <div class="bib" hidden><button class="cp" type="button">Copy</button><pre><code>${esc(p.bib)}</code></pre></div>
-    </article>`).join("") : `<p class="empty">No publications with this tag yet.</p>`;
+applyFilter();
+document.querySelectorAll("[data-filter-topic]").forEach(b => b.addEventListener("click", () => {
+  current = b.dataset.filterTopic;
+  document.querySelectorAll("[data-filter-topic]").forEach(x => x.classList.toggle("active", x === b));
+  applyFilter();
+}));
+document.querySelectorAll(".bibtex-toggle").forEach(b => b.addEventListener("click", () => {
+  const t = document.getElementById(b.dataset.target); if (t) t.hidden = !t.hidden;
+}));
+document.querySelectorAll(".bibtex-copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(pubs[b.dataset.i].bib); b.textContent = "Copied!"; } catch (e) { b.textContent = "Select to copy"; }
+  setTimeout(() => b.textContent = "Copy", 2000);
+}));
+
+if (posts.length) {
+  document.getElementById("blog").hidden = false;
+  document.getElementById("posts").innerHTML = posts.map(p => `<li class="post-row"><time class="post-date" datetime="${esc(p.date)}">${esc(p.date)}</time><a class="post-title" href="${esc(p.url)}">${esc(p.title)}</a></li>`).join("");
 }
-tagsEl.addEventListener("click", e => {
-  const b = e.target.closest(".tag"); if (!b) return;
-  active = b.dataset.t;
-  try { localStorage.setItem("pubTag", active); } catch(e) {}
-  renderTags(); renderPubs();
-});
-pubsEl.addEventListener("click", async e => {
-  const t = e.target.closest("[data-bib]");
-  if (t) {
-    const box = t.closest(".pub").querySelector(".bib");
-    box.hidden = !box.hidden; t.setAttribute("aria-expanded", String(!box.hidden));
-    return;
-  }
-  const c = e.target.closest(".cp");
-  if (c) {
-    try { await navigator.clipboard.writeText(c.nextElementSibling.textContent); c.textContent = "Copied"; }
-    catch(err) { c.textContent = "Select and copy"; }
-    setTimeout(() => c.textContent = "Copy", 1600);
-  }
-});
-renderTags(); renderPubs();
-
-/* copy email */
-const toast = document.getElementById("toast");
-document.getElementById("copyEmail").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText("you@university.edu"); toast.textContent = "Copied"; }
-  catch(e) { toast.textContent = "Copy failed"; }
-  setTimeout(() => toast.textContent = "", 1600);
-});
-
-document.getElementById("yr").textContent = new Date().getFullYear();
-
-/* oscilloscope trace: sine blending into a square wave */
-const s = document.getElementById("trace");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let phase = 0;
-const draw = () => {
-  const W = s.clientWidth, H = s.clientHeight, mid = H/2, amp = H*0.32;
-  if (!W) return;
-  let d = "";
-  for (let x = 0; x <= W; x += 2) {
-    const k = x / W;                       // 0 → 1 across the width
-    const t = x / 26 + phase;
-    let y = 0;                              // Fourier series: more harmonics to the right
-    const n = 1 + Math.floor(k * 9);
-    for (let h = 1; h <= n; h++) { const m = 2*h - 1; y += Math.sin(m*t)/m; }
-    y *= 4/Math.PI;
-    d += (x ? "L" : "M") + x + " " + (mid - y*amp*0.8).toFixed(1);
-  }
-  let grid = "";
-  for (let gx = 0; gx <= W; gx += W/8) grid += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="var(--line)"/>`;
-  s.innerHTML = grid + `<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linejoin="round"/>`;
-};
-const ro = new ResizeObserver(draw); ro.observe(s);
-if (!still) { const tick = () => { phase += 0.03; draw(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 }
 </script>
 </body>
