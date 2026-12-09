@@ -96,7 +96,7 @@ footer p{margin:0}
       </div>
       <div class="bio">
         <h1 class="bio-name">Taha Moaz</h1>
-        <p>Hello! I am a PhD candidate in Electrical Engineering and a graduate research assistant at the <a href="https://cpes.vt.edu/" target="_blank" rel="noopener"><strong>Center for Power Electronics Systems (CPES)</strong></a>, <a href="https://www.vt.edu" target="_blank" rel="noopener"><strong>Virginia Tech</strong></a>. I also completed my MSc at <a href="https://cpes.vt.edu/" target="_blank" rel="noopener"><strong>CPES</strong></a>, where I had the immense fortune of being advised by <a href="https://www.linkedin.com/in/christina-dimarino/" target="_blank" rel="noopener"><strong>Christina DiMarino</strong></a>.</p>
+        <p>Hello! I am a PhD candidate in Electrical Engineering and a graduate research assistant at the <a href="https://cpes.vt.edu/" target="_blank" rel="noopener"><strong>Center for Power Electronics Systems (CPES)</strong></a>, <a href="https://www.vt.edu" target="_blank" rel="noopener"><strong>Virginia Tech</strong></a>. I also completed my MSc at CPES, where I had the immense fortune of being advised by <a href="https://www.linkedin.com/in/christina-dimarino/" target="_blank" rel="noopener"><strong>Christina DiMarino</strong></a>.</p>
         <p>My PhD research focuses on making power electronic converters more sustainable. My MSc research focused on reducing EMI noise in power electronic converters through the packaging of switching modules.</p>
       </div>
     </div>
@@ -240,11 +240,11 @@ pubs.forEach(p => { p.bib = bibtex(p); p.links = Object.assign({Paper:p.url}, p.
 const posts = [];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const topics = ["Modeling Li-ion Batteries","DC Microgrids","Electromagnetic Interference (EMI)","Power Electronic Building Block","Sustainability"];
+const topics = ["Sustainability","Power Electronic Building Block","Electromagnetic Interference (EMI)","Modeling Li-ion Batteries","DC Microgrids"];
 let current = "selected";
 
 document.getElementById("filters").insertAdjacentHTML("beforeend",
-  [`<button class="filter-btn active" data-filter-topic="selected">Selected</button>`, `<button class="filter-btn" data-filter-topic="all">All</button>`]
+  [`<button class="filter-btn active" data-filter-topic="selected">Selected</button>`]
   .concat(topics.map(t => `<button class="filter-btn" data-filter-topic="${esc(t)}">${esc(t)}</button>`)).join(""));
 
 document.getElementById("pubs").innerHTML = pubs.map((p, i) => `
